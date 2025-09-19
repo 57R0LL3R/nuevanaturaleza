@@ -1,0 +1,38 @@
+<div class="eventos-container">
+  <h2>Eventos</h2>
+  <div class="filtro">
+    Dispositivos: <a href="#">Todos</a>
+  </div>
+
+  <table class="tabla-eventos">
+    <thead>
+      <tr>
+        <th>N°</th>
+        <th>Dispositivo (ID)</th>
+        <th>Impacto</th>
+        <th>Sistema</th>
+        <th>Fecha</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let evento of (eventos$ | async) ; track let i = index" (click)="seleccionarEvento(evento)">
+        <td>{{ i+1 }}</td>
+        <td>{{ evento.idDispositivoNavigation.nombre }}</td>
+        <td>{{ evento.idImpactoNavigation.nombre }}</td>
+        <td>{{ evento.idSistemaNavigation.nombre }}</td>
+        <td>{{ evento.fechaEvento | date:'short' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Cuadro de detalle del dispositivo -->
+  <div class="detalle" *ngIf="dispositivoSeleccionado">
+    <h3>Información del Dispositivo</h3>
+    <p><strong>ID:</strong> {{ dispositivoSeleccionado.idDispositivo }}</p>
+    <p><strong>Nombre:</strong> {{ dispositivoSeleccionado.nombre }}</p>
+    <p><strong>Marca:</strong> {{ dispositivoSeleccionado.idMarca }}</p>
+    <p><strong>Sistema:</strong> {{ dispositivoSeleccionado.idSistema }}</p>
+    <p><strong>Tipo:</strong> {{ dispositivoSeleccionado.idTipoDispositivo }}</p>
+    <button (click)="cerrarDetalle()">Cerrar</button>
+  </div>
+</div>
